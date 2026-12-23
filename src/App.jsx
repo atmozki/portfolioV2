@@ -15,6 +15,13 @@ export default function App() {
   const [theme, toggleTheme] = useTheme()
 
   useEffect(() => {
+    // A case study link can reach this page before React has mounted the target.
+    const section = document.getElementById(window.location.hash.slice(1))
+    const jump = section && requestAnimationFrame(() => section.scrollIntoView())
+    return () => cancelAnimationFrame(jump)
+  }, [])
+
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const lenis = new Lenis({
       autoRaf: true,
@@ -38,8 +45,8 @@ export default function App() {
       <main id="main">
         <Hero />
         <Marquee />
-        <About />
         <Works />
+        <About />
         <Education />
         <Contact />
       </main>

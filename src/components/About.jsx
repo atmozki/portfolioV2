@@ -5,7 +5,7 @@ import Reveal, { LineReveal } from './Reveal'
 export default function About() {
   const { about } = content
   return (
-    <Section id="about" index="01" title="About">
+    <Section id="about" index="02" title="About">
       {/* lead sentence */}
       <h2 className="max-w-4xl font-display text-[clamp(1.8rem,4vw,3rem)] font-light leading-[1.15]">
         <LineReveal>{about.lead}</LineReveal>

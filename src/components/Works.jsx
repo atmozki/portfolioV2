@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
 import { content } from '../content'
 import Section from './Section'
+import ProjectLinks from './ProjectLinks'
 import Reveal from './Reveal'
 import { EASE } from './Reveal'
 
@@ -49,6 +50,7 @@ function WorkRow({ work, i, onHover }) {
 }
 
 export default function Works() {
+  const [feature, ...other] = content.works
   const [active, setActive] = useState(null)
   const fine = useRef(false)
   const x = useMotionValue(0)
@@ -67,10 +69,33 @@ export default function Works() {
   }
 
   return (
-    <Section id="work" index="02" title="Selected Work">
+    <Section id="work" index="01" title="Selected work">
+      <Reveal>
+        <article className="mb-4 grid items-center gap-9 border-b border-line pb-12 lg:grid-cols-[1fr_1.28fr] lg:gap-14 lg:pb-16">
+          <div>
+            <p className="mb-5 font-mono text-[.69rem] tracking-[.16em] text-ember uppercase">01 / {feature.kind} · {feature.year}</p>
+            <h2 className="font-display text-[clamp(2.3rem,4.1vw,3.35rem)] leading-[1.05] font-light tracking-[-.04em]">
+              <a href={feature.study}>{feature.title}</a>
+            </h2>
+            <p className="mt-5 max-w-lg leading-relaxed text-muted">{feature.desc}</p>
+            <p className="mt-4 max-w-lg leading-relaxed">
+              In a four-week backtest ending 19 Dec 2026, the model achieved <strong className="font-medium text-ember">16.3% lower forecast error</strong> than repeating the previous week’s counts.
+            </p>
+            <p className="my-6 font-mono text-[.7rem] leading-6 text-muted">{feature.tags.join(' · ')}</p>
+            <ProjectLinks />
+          </div>
+          <a href={feature.study} aria-label="See the Melbourne on Foot case study" className="group block rounded-xl">
+            <img src={feature.img} className="project-screenshot w-full transition-transform duration-500 group-hover:-translate-y-1" alt="Dashboard showing Melbourne pedestrian counts, forecasts and five busiest locations" />
+          </a>
+        </article>
+      </Reveal>
       <div className="-mt-4" onMouseMove={onMove}>
-        {content.works.map((w, i) => (
-          <WorkRow key={w.title} work={w} i={i} onHover={setActive} />
+        {other.filter(w => !w.personal).map((w, i) => (
+          <WorkRow key={w.title} work={w} i={i+1} onHover={setActive} />
+        ))}
+        <h3 className="eyebrow mt-16 border-b border-line pb-4">Personal projects</h3>
+        {other.filter(w => w.personal).map(w => (
+          <WorkRow key={w.title} work={w} i={content.works.indexOf(w)} onHover={setActive} />
         ))}
       </div>
 
@@ -83,11 +108,11 @@ export default function Works() {
             animate={{ opacity: 1, scale: 1, rotate: -2 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="light-sheet pointer-events-none fixed left-0 top-0 z-40 hidden w-72 p-2.5 shadow-[0_30px_70px_rgba(0,0,0,0.32)] lg:block"
+            className="light-sheet pointer-events-none fixed left-0 top-0 z-40 hidden w-72 rounded-lg p-2.5 shadow-[0_30px_70px_rgba(0,0,0,0.32)] lg:block"
             style={{ x: sx, y: sy, translateX: '-50%', translateY: '-60%' }}
           >
             {/* photo print on a thin paper mat, not a UI box */}
-            <div className="aspect-[4/3] overflow-hidden">
+            <div className="aspect-[4/3] overflow-hidden rounded-sm">
               <img src={active.img} alt="" className="block h-full w-full object-cover" />
             </div>
             {/* archival caption */}

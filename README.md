@@ -1,48 +1,20 @@
 # Dennis Jojo Kuriakose · Portfolio
 
-Personal portfolio site. Built with **React + Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lenis** smooth scrolling. Quiet editorial design: paper, ink, and one ember accent.
+React, Vite, Tailwind CSS, Framer Motion and Lenis. The three entry points are the portfolio, a Melbourne on Foot case study and a printable résumé. The fonts are served locally.
 
-## Editing content
+## Preview
 
-Everything on the page lives in **`src/content.js`**: name, links, about text, work, education, certifications. Edit, save, and the page hot-reloads.
-
-Other knobs:
-- **Resume:** drop a PDF into `public/resume.pdf` and set `links.resume` in `content.js` to `'./resume.pdf'`.
-- **Page title and SEO tags:** top of `index.html`.
-- **Colors and fonts:** the `@theme` block at the top of `src/index.css`.
-
-## Running locally
-
-```bash
-npm install      # first time only
-npm run dev      # dev server with hot reload
-npm run build    # production build into /dist
-npm run preview  # preview the production build
+```sh
+npm ci
+npm run dev
 ```
 
-## Deploying to GitHub Pages
+Set `VITE_DASHBOARD_URL=http://127.0.0.1:8501` in an ignored `.env.development.local` file to connect the development site to the local Streamlit server. Without an override the site links to Streamlit Community Cloud. Use `npm run build` and `npm run preview` to check production links.
 
-Deploys automatically through GitHub Actions on every push to `main`.
+## Updating the work
 
-1. Create a repo on GitHub (for example `portfolio`).
-2. Push this folder:
-   ```bash
-   git remote add origin https://github.com/YOUR_USERNAME/portfolio.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source → "GitHub Actions"**.
-4. The site goes live at `https://YOUR_USERNAME.github.io/portfolio/` about a minute later.
-
-The Vite config uses `base: './'`, so the site works at any Pages path without edits. For a custom domain, add it under **Settings → Pages** and create `public/CNAME` containing the domain.
-
-## Structure
-
-```
-public/            static files (favicon, resume.pdf, .nojekyll)
-src/
-  content.js       all page content
-  index.css        design tokens and utilities
-  App.jsx          section composition + Lenis setup
-  components/      Navbar, Hero, Marquee, About, Works, Education, Contact
-.github/workflows/ GitHub Pages deploy workflow
-```
+- Edit project details, contact links, résumé experience and skills in `src/content.js`. The featured project comes first. Personal projects are omitted from the résumé.
+- The chart in `src/components/Footprint.jsx` uses five 90-day profiles with contours interpolated between weekday averages. Regenerate the data with `python tools/profiles.py` using pandas and PyArrow with the Melbourne on Foot repo beside this one. Update the caption date when changing snapshots.
+- `src/case-study.jsx` presents a dated December 2026 analysis. The figures in the case study, the feature and the résumé refer to that fixed release. The visual preview lives in `src/assets/work/melbourne-on-foot.png`.
+- To refresh the downloadable PDF, print the production preview of `resume.html` to A4 with headers and footers disabled. Replace `public/Dennis-Jojo-Kuriakose-Resume.pdf`, then rebuild.
+- `vite.config.js` registers the three pages. The existing GitHub Pages workflow deploys pushes to main and uses the domain in `public/CNAME`.

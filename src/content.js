@@ -21,15 +21,13 @@ export const content = {
     email: 'dennisjojok@gmail.com',
     github: 'https://github.com/atmozki',
     linkedin: 'https://www.linkedin.com/in/dennisjk/',
-    resume: './resume.html', // the PDF-style resume page (print it for an actual PDF)
+    resume: './resume.html', // résumé with a direct PDF download
     // display URL shown on the resume sheet; update alongside VITE_SITE_URL in .env
     site: 'dennisjojok.com',
   },
 
   heroIntro:
-    'Data science graduate from Deakin University in Melbourne, with a computer ' +
-    'science engineering degree and a habit of taking things apart to see how ' +
-    'they work. Looking for my first data role.',
+    'I’m a Melbourne-based data science graduate. I build data pipelines, forecast demand and turn the results into dashboards people can use.',
 
   /* skills strip that scrolls between hero and about */
   marquee: [
@@ -38,23 +36,16 @@ export const content = {
     'Python',
     'SQL',
     'Data Visualisation',
-    'Deep Learning',
-    'Linux',
+    'Forecasting',
+    'Data Engineering',
   ],
 
   about: {
     /* the big serif lead sentence */
-    lead:
-      'I like the whole journey of data: from a messy export, to a model, to a chart that makes someone go “oh.”',
+    lead: 'How busy will this corner of Melbourne be at five next Friday?',
     paragraphs: [
-      'I just finished my Master of Data Science at Deakin University in Melbourne, ' +
-        'after a B.Tech in Computer Science Engineering (with a minor in Robotics & ' +
-        'Automation) back home in Kerala, India. The mix means I can write the code, ' +
-        'reason about the statistics, and explain the result in plain language.',
-      'Along the way I built a machine-learning web app that guesses your ' +
-        'MBTI type from text, and co-authored a research paper during my ' +
-        'undergrad. I worked retail and warehouse jobs through my masters ' +
-        'and still do, so I know how to show up and do the unglamorous parts well.',
+      'Working in retail and warehouses while studying gave me a feel for how much the timing of a rush matters. In Melbourne on Foot, I used the city’s pedestrian sensors to put a number on that question.',
+      'I studied computer science engineering in Kerala, India, before completing a Master of Data Science at Deakin University in Melbourne. I enjoy the quiet work behind a useful chart, from finding gaps in a dataset to checking whether a forecast beats a simple guess.',
     ],
     /* hairline definition rows beside the text */
     facts: [
@@ -64,9 +55,9 @@ export const content = {
       { label: 'Status', value: 'Open to data roles' },
     ],
     skills: [
-      { group: 'Data & ML', items: ['Python', 'R', 'SQL', 'pandas', 'scikit-learn', 'Statistical modelling'] },
-      { group: 'Engineering', items: ['C / C++', 'React', 'HTML & CSS', 'Git & GitHub', 'AWS (foundational)'] },
-      { group: 'Environment', items: ['Linux', 'Shell scripting', 'Jupyter', 'Streamlit'] },
+      { group: 'Data & ML', items: ['Python', 'SQL', 'R', 'pandas', 'LightGBM', 'scikit-learn'] },
+      { group: 'Engineering', items: ['DuckDB', 'dbt', 'Git & GitHub Actions', 'Linux', 'Shell scripting'] },
+      { group: 'Visualisation & web', items: ['Streamlit', 'Plotly', 'Jupyter', 'React', 'HTML & CSS'] },
     ],
   },
 
@@ -77,10 +68,16 @@ export const content = {
       title: 'Melbourne on Foot',
       kind: 'Data engineering + ML',
       year: '2026',
-      desc: 'Pedestrian traffic across the Melbourne CBD, end to end: a Python ingestion pipeline, tested dbt models on DuckDB, a LightGBM model that forecasts every sensor a week ahead, and a Streamlit dashboard that retrains itself weekly.',
-      tags: ['Python', 'dbt + DuckDB', 'LightGBM', 'Streamlit'],
-      href: 'https://melbourne-on-foot-atmozki.streamlit.app',
-      cta: 'Open the dashboard',
+      desc: 'I built a weekly pipeline that forecasts pedestrian traffic across Melbourne’s CBD, hour by hour, up to seven days ahead.',
+      tags: ['Python', 'DuckDB', 'dbt', 'LightGBM', 'Streamlit', 'GitHub Actions'],
+      href: import.meta.env.VITE_DASHBOARD_URL || 'https://melbourne-on-foot-atmozki.streamlit.app',
+      source: 'https://github.com/atmozki/melbourne-on-foot',
+      study: './melbourne.html',
+      points: [
+        'Automated weekly ingestion, dbt tests and LightGBM retraining with GitHub Actions. Published hourly forecasts for 99 active locations in December 2026.',
+        'Reduced weighted absolute percentage error by 16.3% against a same-hour, previous-week baseline across 55,508 hourly observations in a four-week backtest ending 19 Dec 2026.',
+      ],
+      cta: 'Dashboard',
       img: melbourneImg,
     },
     {
@@ -105,6 +102,7 @@ export const content = {
     },
     {
       title: 'CRT Terminal Portfolio',
+      personal: true,
       kind: 'Web experiment',
       year: '2023',
       desc: 'A portfolio concept styled as a retro CRT terminal, scanlines and phosphor glow included.',
@@ -115,6 +113,7 @@ export const content = {
     },
     {
       title: 'bspwm Rice & Dotfiles',
+      personal: true,
       kind: 'Linux craft',
       year: '2022–23',
       desc: 'My Linux desktop, configured down to the pixel with bspwm, polybar and picom.',
@@ -156,11 +155,7 @@ export const content = {
 
   /* ---- resume page (resume.html) ---- */
   resume: {
-    summary:
-      'Data science graduate (Deakin University, 2026) with a computer science ' +
-      'engineering degree, hands-on machine learning projects in Python, and a ' +
-      'co-authored research paper. Seeking a graduate data science or data ' +
-      'analyst role in Melbourne.',
+    summary: 'Melbourne-based data science graduate with a background in computer science engineering. I build Python and SQL pipelines, test forecasting models and share results through interactive dashboards. Seeking a graduate data science or analyst role.',
     experience: [
       {
         role: 'Team Member, Fresh Convenience',
@@ -177,7 +172,7 @@ export const content = {
         place: 'Melbourne',
         period: '2024–2025',
         points: [
-          'Retail associate, production assistant and crew roles held while completing my masters.',
+          'Retail associate, production assistant and crew roles held while completing my master’s degree.',
         ],
       },
     ],

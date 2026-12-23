@@ -73,7 +73,7 @@ export default function Contact() {
               © {new Date().getFullYear()} {person.name}
             </p>
             <p className="font-mono text-[0.68rem] tracking-[0.15em] text-muted-dark">
-              Set in Fraunces &amp; Inter · Built in Melbourne
+              <a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/information/" target="_blank" rel="noreferrer" className="link-line">Pedestrian data · City of Melbourne · CC BY 4.0 ↗</a>
             </p>
             <a href="#top" className="link-line font-mono text-[0.68rem] tracking-[0.15em] uppercase text-muted-dark transition-colors hover:text-paper">
               Back to top

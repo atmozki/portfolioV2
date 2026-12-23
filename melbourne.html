@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <script>
+      try { if (localStorage.theme === 'dark') document.documentElement.classList.add('dark') } catch (e) {}
+    </script>
+
+    <title>Melbourne on Foot · Dennis Jojo Kuriakose</title>
+    <meta name="description" content="A December 2026 case study in forecasting hourly pedestrian traffic in Melbourne using Python, dbt, DuckDB and LightGBM." />
+
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/case-study.jsx"></script>
+  </body>
+</html>

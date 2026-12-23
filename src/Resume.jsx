@@ -1,7 +1,6 @@
 import { content } from './content'
 
-/* PDF-style resume page. Static markup on purpose: no scroll animations,
-   so Ctrl+P / the Download button always prints the full sheet. */
+/* The on-screen sheet and the downloadable PDF share the same print layout. */
 
 function SectionLabel({ children }) {
   return (
@@ -20,16 +19,14 @@ export default function Resume() {
       {/* controls */}
       <div className="no-print mx-auto mb-6 flex w-full max-w-[53rem] items-center justify-between">
         <a href="./" className="link-line font-mono text-[0.7rem] tracking-[0.2em] uppercase text-muted hover:text-ink">
-          ← Back to the site
+          ← Portfolio
         </a>
-        {/* window.print() is a dead end on touch devices (iOS Safari ignores it),
-            so the button only shows where a real print dialog exists */}
-        <button
-          onClick={() => window.print()}
-          className="hidden cursor-pointer border border-line bg-paper px-5 py-2.5 font-mono text-[0.7rem] tracking-[0.2em] uppercase text-ink transition-colors hover:border-ember hover:text-ember [@media(pointer:fine)]:block"
+        <a
+          href="./Dennis-Jojo-Kuriakose-Resume.pdf" download
+          className="border border-line bg-paper px-3 py-2.5 font-mono text-[0.69rem] tracking-[0.13em] uppercase text-ink transition-colors hover:border-ember hover:text-ember"
         >
-          Download PDF
-        </button>
+          Download PDF ↓
+        </a>
       </div>
 
       {/* the sheet */}
@@ -42,7 +39,7 @@ export default function Resume() {
               Data Science · {person.location}
             </p>
           </div>
-          <div className="text-right font-mono text-[0.66rem] leading-relaxed text-muted">
+          <div className="sm:text-right font-mono text-[0.66rem] leading-relaxed text-muted">
             <a href={`mailto:${links.email}`} className="block hover:text-ink">{links.email}</a>
             <a href={links.linkedin} target="_blank" rel="noreferrer" className="block hover:text-ink">linkedin.com/in/dennisjk</a>
             <a href={links.github} target="_blank" rel="noreferrer" className="block hover:text-ink">github.com/atmozki</a>
@@ -63,7 +60,7 @@ export default function Resume() {
             <section>
               <SectionLabel>Projects &amp; Research</SectionLabel>
               <div className="space-y-5">
-                {works.map((w) => (
+                {works.filter(w => !w.personal).map((w) => (
                   <div key={w.title}>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                       <h3 className="font-display text-[1.05rem] font-normal">{w.title}</h3>
@@ -71,10 +68,15 @@ export default function Resume() {
                         {w.kind} · {w.year}
                       </span>
                     </div>
-                    <p className="mt-1 text-[0.82rem] leading-relaxed text-muted">{w.desc}</p>
-                    <a href={w.href} target="_blank" rel="noreferrer" className="font-mono text-[0.64rem] text-ember hover:underline">
-                      {w.href.replace('https://', '').replace('www.', '')}
-                    </a>
+                    {w.points ? (
+                      <ul className="mt-1 list-disc space-y-1 pl-4 text-[0.82rem] leading-relaxed text-muted">
+                        {w.points.map(point => <li key={point}>{point}</li>)}
+                      </ul>
+                    ) : <p className="mt-1 text-[0.82rem] leading-relaxed text-muted">{w.desc}</p>}
+                    <div className="mt-1 flex gap-5 font-mono text-[0.7rem] text-ember">
+                      <a href={w.href} target="_blank" rel="noreferrer" className="hover:underline">{w.cta} ↗</a>
+                      {w.source && <a href={w.source} target="_blank" rel="noreferrer" className="hover:underline">Source code ↗</a>}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -153,7 +155,7 @@ export default function Resume() {
         {/* sheet footer */}
         <div className="mt-10 border-t border-line pt-4">
           <p className="font-mono text-[0.62rem] tracking-[0.15em] text-muted">
-            Full portfolio with live project links at {site}
+            Portfolio · <a href={"https://" + site}>{site}</a>
           </p>
         </div>
       </div>

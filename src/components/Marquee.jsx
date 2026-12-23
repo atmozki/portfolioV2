@@ -15,7 +15,7 @@ export default function Marquee() {
   )
 
   return (
-    <div aria-hidden className="overflow-hidden border-b border-line py-6">
+    <div aria-hidden className="overflow-hidden border-y border-line py-6">
       {/* four copies: the -50% loop unit is two copies wide (~3600px),
           so the reset stays seamless even on ultrawide screens */}
       <div className="marquee-track">

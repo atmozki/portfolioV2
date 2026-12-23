@@ -4,8 +4,8 @@ import { content } from '../content'
 import { EASE } from './Reveal'
 
 const NAV = [
-  { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
   { id: 'background', label: 'Background' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -27,7 +27,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
       className={`fixed inset-x-0 top-0 z-50 transform-gpu [will-change:backdrop-filter] transition-[background-color,border-color,backdrop-filter] duration-500 ${
-        scrolled ? 'border-b border-line bg-paper/45 backdrop-blur-lg' : 'border-b border-transparent'
+        scrolled ? 'border-b border-line bg-paper/85 backdrop-blur-lg' : 'border-b border-transparent'
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10">
@@ -64,7 +64,7 @@ export default function Navbar({ theme, onToggleTheme }) {
 
         {/* mobile toggle */}
         <button
-          aria-label="Menu"
+          aria-label="Menu" aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           className="-mr-2 grid h-10 w-10 place-items-center md:hidden"
         >
@@ -96,6 +96,9 @@ export default function Navbar({ theme, onToggleTheme }) {
                 </a>
               </li>
             ))}
+            <li className="border-t border-line/70">
+              <a href={content.links.resume} className="block px-6 py-4 font-display text-2xl">Résumé</a>
+            </li>
             <li className="border-t border-line/70">
               <button
                 onClick={onToggleTheme}
