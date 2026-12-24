@@ -1,5 +1,6 @@
 import { content } from '../content'
 import Section from './Section'
+import Education from './Education'
 import Reveal, { LineReveal } from './Reveal'
 
 export default function About() {
@@ -7,11 +8,11 @@ export default function About() {
   return (
     <Section id="about" index="02" title="About">
       {/* lead sentence */}
-      <h2 className="max-w-4xl font-display text-[clamp(1.8rem,4vw,3rem)] font-light leading-[1.15]">
+      <h2 className="max-w-4xl font-display text-[clamp(1.8rem,4vw,3rem)] font-light leading-[1.15] text-balance">
         <LineReveal>{about.lead}</LineReveal>
       </h2>
 
-      <div className="mt-16 grid gap-14 md:grid-cols-[1.5fr_1fr] md:gap-20">
+      <div className="mt-9 grid gap-9 md:mt-12 md:grid-cols-[1.5fr_1fr] md:gap-12 lg:gap-20">
         {/* paragraphs */}
         <div className="space-y-6">
           {about.paragraphs.map((p, i) => (
@@ -35,18 +36,21 @@ export default function About() {
       </div>
 
       {/* skills: typographic columns, no chips */}
-      <div className="mt-20 grid gap-10 sm:grid-cols-3">
+      <div className="mt-12 grid gap-7 sm:grid-cols-3 sm:gap-10 md:mt-14">
         {about.skills.map((col, i) => (
           <Reveal key={col.group} delay={i * 0.1}>
-            <h3 className="eyebrow mb-5">{col.group}</h3>
-            <ul className="space-y-2.5">
+            <h3 className="eyebrow mb-2 sm:mb-4">{col.group}</h3>
+            <ul className="max-sm:text-balance sm:space-y-2">
               {col.items.map((s) => (
-                <li key={s} className="text-[0.92rem] leading-snug">{s}</li>
+                <li key={s} className="text-[0.92rem] leading-snug max-sm:inline-block max-sm:not-last:after:mx-1 max-sm:not-last:after:content-['·']">
+                  {s}
+                </li>
               ))}
             </ul>
           </Reveal>
         ))}
       </div>
+      <Education />
     </Section>
   )
 }

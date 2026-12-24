@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
+import useReducedMotion from '../useReducedMotion'
 
 /* One easing curve everywhere: confident, decelerating, never bouncy. */
 export const EASE = [0.625, 0.05, 0, 1]
 
 /* Soft fade + rise on scroll into view. */
 export default function Reveal({ children, delay = 0, y = 28, className = '' }) {
+  if (useReducedMotion()) return <div className={className}>{children}</div>
   return (
     <motion.div
       className={className}
@@ -23,6 +25,7 @@ export default function Reveal({ children, delay = 0, y = 28, className = '' }) 
    The viewport trigger lives on the (unmoving) wrapper: the inner span starts
    clipped out of sight, so observing it directly would never fire. */
 export function LineReveal({ children, delay = 0, className = '', once = true }) {
+  if (useReducedMotion()) return <span className={`block ${className}`}>{children}</span>
   return (
     <motion.span
       /* extra bottom padding (offset by negative margin) keeps descenders
@@ -45,10 +48,12 @@ export function LineReveal({ children, delay = 0, className = '', once = true })
 
 /* A hairline that draws itself across when it enters the viewport. */
 export function RuleReveal({ delay = 0, className = '', dark = false }) {
+  const ruleClass = `h-px w-full origin-left ${dark ? 'bg-line-dark' : 'bg-line'} ${className}`
+  if (useReducedMotion()) return <div aria-hidden className={ruleClass} />
   return (
     <motion.div
       aria-hidden
-      className={`h-px w-full origin-left ${dark ? 'bg-line-dark' : 'bg-line'} ${className}`}
+      className={ruleClass}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, margin: '-40px' }}

@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { content } from './content'
 import ProjectLinks from './components/ProjectLinks'
+import ReadingPage from './components/ReadingPage'
 import './index.css'
 
 // Dated snapshot from the 20 December 2026 export. These are WAPE percentages.
@@ -66,13 +67,7 @@ function Chapter({ number, title, children }) {
 function CaseStudy() {
   const project = content.works[0]
   return (
-    <main className="mx-auto max-w-5xl px-6 pb-16 md:px-12">
-      <nav className="mb-14 flex flex-wrap items-center justify-between gap-4 border-b border-line py-6 md:mb-24">
-        <a href="./#work" className="link-line text-sm">
-          ← Selected work
-        </a>
-        <span className="eyebrow">{content.person.name}</span>
-      </nav>
+    <main className="pt-14 md:pt-24">
       <header>
         <p className="eyebrow text-ember!">Case study · December 2026</p>
         <h1 className="mt-6 mb-8 font-display text-[clamp(3.6rem,9vw,6.5rem)] leading-[.98] font-light tracking-[-.045em]">
@@ -172,4 +167,9 @@ function CaseStudy() {
     </main>
   )
 }
-createRoot(document.getElementById('root')).render(<CaseStudy />)
+
+createRoot(document.getElementById('root')).render(
+  <ReadingPage backHref="./#work" backLabel="Selected work" intensity={0.75} progress>
+    <CaseStudy />
+  </ReadingPage>,
+)

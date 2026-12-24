@@ -26,14 +26,13 @@ export default function Contact() {
     <section id="contact" className="bg-ink text-paper">
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-24 md:px-10 md:pt-36">
         <Reveal>
-          <span className="eyebrow eyebrow-dark">04 · Contact</span>
+          <span className="eyebrow eyebrow-dark">03 · Contact</span>
         </Reveal>
         <RuleReveal dark className="mb-14 mt-4 md:mb-20" />
 
         <h2 className="max-w-4xl font-display text-[clamp(2.4rem,7vw,5.5rem)] font-light leading-[1.02]">
-          <LineReveal>Let’s make data</LineReveal>
-          <LineReveal delay={0.1}>
-            <span className="italic text-ember">make sense.</span>
+          <LineReveal>
+            {contact.heading[0]} <span className="italic text-ember">{contact.heading[1]}</span>
           </LineReveal>
         </h2>
 

@@ -79,6 +79,9 @@ html {
   scroll-behavior: auto;
 }
 
+/* Keep section links clear of the fixed navigation, including on first load. */
+main > section[id] { scroll-margin-top: 72px; }
+
 body {
   margin: 0;
   background-color: var(--color-paper);
@@ -112,6 +115,21 @@ body {
 /* Lenis recommended styles */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Keep the full menu in view on short phones, with scrolling as a fallback. */
+@media (min-width: 30rem) and (max-height: 30rem) and (width < 48rem) {
+  #mobile-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+  #mobile-menu :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    padding-block: .625rem;
+  }
+}
 
 /* ============================================================
    UTILITIES
@@ -222,8 +240,7 @@ html.lenis, html.lenis body { height: auto; }
   @keyframes draw {from{opacity:.35;transform:translateY(6px)}}
 }
 @media (prefers-reduced-motion:reduce) {
-  section {scroll-margin-top:78px}
-  #root * {transition:none!important; animation:none!important}
+  *, *::before, *::after {transition:none!important; animation:none!important}
   #root .grain {display:none}
 }
 
@@ -240,3 +257,31 @@ html.lenis, html.lenis body { height: auto; }
 @media(max-width:639px) {
   #top .eyebrow {font-size:.59rem; letter-spacing:.14em}
 }
+
+/* Markdown in the reading column */
+.note-body { overflow-wrap: anywhere; }
+.note-body :is(h1,h2,h3,h4,h5,h6) {
+  margin-top: 1.6em;
+  line-height: 1.2;
+  font-size: 1.25em;
+  font-weight: 450;
+}
+.note-body :is(h1,h2) { font-size: 1.6em; }
+.note-body strong { font-weight: 600; }
+.note-body a { text-decoration: underline; text-underline-offset: .16em; }
+.note-body a:hover { color: var(--color-ember); }
+.note-body blockquote {
+  padding-left: 1em;
+  border-left: 2px solid var(--color-ember);
+  font-style: italic;
+}
+.note-body ul { list-style: disc; }
+.note-body ol { list-style: decimal; }
+.note-body :is(ul,ol) { padding-left: 1.3em; }
+.note-body :is(li,blockquote) p + p { margin-top: .75em; }
+.note-body hr { margin-block: 2em; color: var(--color-line); }
+.note-body code { font-size: .8em; font-family: var(--font-mono); }
+.note-body pre { overflow-x: auto; padding: 1em; background: var(--color-paper-deep); }
+.note-body img { border-radius: var(--radius-xl); }
+.note-body table { display: block; overflow-x: auto; }
+.note-body :is(th,td) { padding: .3em .7em; border-bottom: 1px solid var(--color-line); }

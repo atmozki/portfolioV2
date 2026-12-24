@@ -42,15 +42,14 @@ export const content = {
 
   about: {
     /* the big serif lead sentence */
-    lead: 'How busy will this corner of Melbourne be at five next Friday?',
+    lead: 'I’m from Kerala. These days I call Melbourne home.',
     paragraphs: [
-      'Working in retail and warehouses while studying gave me a feel for how much the timing of a rush matters. In Melbourne on Foot, I used the city’s pedestrian sensors to put a number on that question.',
-      'I studied computer science engineering in Kerala, India, before completing a Master of Data Science at Deakin University in Melbourne. I enjoy the quiet work behind a useful chart, from finding gaps in a dataset to checking whether a forecast beats a simple guess.',
+      'I worked in retail and warehouses while studying data science at Deakin. On shift, “Friday will be busy” only tells you so much. Will the rush start at four or at six? That’s the question behind Melbourne on Foot.',
+      'I also like making my computer feel like mine. I’ve customised my Linux desktop down to the last pixel and built a version of my portfolio that looks like an old CRT monitor, scanlines and all.',
     ],
     /* hairline definition rows beside the text */
     facts: [
       { label: 'Location', value: 'Melbourne, AU' },
-      { label: 'Education', value: 'M.DataSc, Deakin University' },
       { label: 'Languages', value: 'English · Hindi · Malayalam · Japanese (conversational)' },
       { label: 'Status', value: 'Open to data roles' },
     ],
@@ -148,9 +147,9 @@ export const content = {
   ],
 
   contact: {
-    heading: 'Let’s make data make sense.',
+    heading: ['Say', 'hello.'],
     blurb:
-      'I’m looking for graduate data science and analyst roles, and I’m always up for talking shop. My inbox is open.',
+      'I’m looking for a graduate role in data science or analytics. If you’re hiring, have a question about my work or just want to show me something you’ve built, I’d love to hear from you.',
   },
 
   /* ---- resume page (resume.html) ---- */

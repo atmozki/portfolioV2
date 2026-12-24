@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Not found · Dennis Jojo Kuriakose</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <!-- GitHub Pages may serve this HTML at any depth. Resolve assets from the site root. -->
+    <base href="/" />
+    <script>
+      const repo = location.pathname.split('/')[1]
+      if (location.hostname.endsWith('.github.io') && repo) {
+        document.querySelector('base').href = '/' + repo + '/'
+      }
+      try {
+        if (localStorage.theme === 'dark') {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').content = '#14110e'
+        }
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Inline the shared CSS so speculative loading cannot race the project base above. -->
+    <style>@import "./src/index.css";</style>
+  </head>
+  <body>
+    <main class="mx-auto flex min-h-svh max-w-5xl flex-col items-start justify-center px-6 py-12 sm:px-12">
+      <span class="eyebrow">404 · Page not found</span>
+      <h1 class="mt-5 mb-3 font-display text-[clamp(2.6rem,9vw,6.5rem)] leading-[1.02] font-light tracking-[-.04em]">
+        Lost the <em class="text-ember">thread.</em>
+      </h1>
+      <p class="max-w-md font-display text-lg font-light text-muted italic">
+        This page does not exist, or it wandered off. The rest of the site is still where it should be.
+      </p>
+      <a href="./" class="link-line link-line-on mt-10 font-mono text-xs tracking-[.2em] uppercase transition-colors hover:text-ember">Back home</a>
+    </main>
+    <div aria-hidden="true" class="grain pointer-events-none fixed inset-0 opacity-25 mix-blend-soft-light"></div>
+  </body>
+</html>

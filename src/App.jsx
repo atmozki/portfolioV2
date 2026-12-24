@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import useReducedMotion from './useReducedMotion'
 import useTheme from './useTheme'
 import ScrollProgress from './components/ScrollProgress'
 import GlowTrail from './components/GlowTrail'
@@ -8,28 +9,33 @@ import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import About from './components/About'
 import Works from './components/Works'
-import Education from './components/Education'
 import Contact from './components/Contact'
 
 export default function App() {
   const [theme, toggleTheme] = useTheme()
+  const reduced = useReducedMotion()
 
   useEffect(() => {
-    // A case study link can reach this page before React has mounted the target.
+    // Links from other pages can arrive before React has mounted the target.
     const section = document.getElementById(window.location.hash.slice(1))
-    const jump = section && requestAnimationFrame(() => section.scrollIntoView())
+    if (!section) return
+    // Wait for the display fonts so line wrapping above the section is settled.
+    const jump = requestAnimationFrame(async () => {
+      await document.fonts.ready
+      if (window.location.hash === '#' + section.id) section.scrollIntoView()
+    })
     return () => cancelAnimationFrame(jump)
   }, [])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (reduced) return
     const lenis = new Lenis({
       autoRaf: true,
       duration: 1.1,
-      anchors: { offset: -72 }, // clear the fixed navbar on #anchor jumps
+      anchors: true, // use the same CSS scroll margin as direct links
     })
     return () => lenis.destroy()
-  }, [])
+  }, [reduced])
 
   return (
     <>
@@ -47,7 +53,6 @@ export default function App() {
         <Marquee />
         <Works />
         <About />
-        <Education />
         <Contact />
       </main>
       {/* print-stock texture over everything, barely there */}

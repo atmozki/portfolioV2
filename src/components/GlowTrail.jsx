@@ -1,12 +1,18 @@
 import { useEffect } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
+import useReducedMotion from '../useReducedMotion'
 
 /* Trails the cursor with the mood of the theme:
    dark mode emits light (ember glow), light mode makes a mark
    (a faint ink wash, like diluted ink shading the paper).
    Sits behind the content (negative z), so sections with their own
    background cover it naturally. */
-export default function GlowTrail({ theme }) {
+export default function GlowTrail({ theme, intensity = 1 }) {
+  if (useReducedMotion()) return null
+  return <CursorGlow theme={theme} intensity={intensity} />
+}
+
+function CursorGlow({ theme, intensity }) {
   const x = useMotionValue(-1000)
   const y = useMotionValue(-1000)
   const sx = useSpring(x, { stiffness: 50, damping: 18, mass: 0.7 })
@@ -14,7 +20,6 @@ export default function GlowTrail({ theme }) {
 
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const move = (e) => {
       x.set(e.clientX)
       y.set(e.clientY)
@@ -41,6 +46,7 @@ export default function GlowTrail({ theme }) {
         translateY: '-50%',
         zIndex: -1,
         background: wash,
+        opacity: intensity,
         mixBlendMode: theme === 'dark' ? 'normal' : 'multiply',
       }}
     />

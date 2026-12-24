@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
+import useReducedMotion from '../useReducedMotion'
 import { content } from '../content'
 import Section from './Section'
 import ProjectLinks from './ProjectLinks'
@@ -22,7 +23,7 @@ function WorkRow({ work, i, onHover }) {
 
         {/* title + blurb */}
         <span className="min-w-0">
-          <span className="block font-display text-[clamp(1.5rem,3vw,2.4rem)] font-light leading-tight transition-transform duration-500 ease-out group-hover:translate-x-2">
+          <span className="block font-display text-[clamp(1.5rem,3vw,2.4rem)] font-light leading-tight transition-transform duration-500 ease-out motion-safe:group-hover:translate-x-2">
             {work.title}
           </span>
           <span className="mt-2 block max-w-md text-[0.88rem] leading-relaxed text-muted">
@@ -40,7 +41,7 @@ function WorkRow({ work, i, onHover }) {
         {/* arrow */}
         <span
           aria-hidden
-          className="hidden font-display text-2xl opacity-0 transition-all duration-500 ease-out group-hover:translate-x-1 group-hover:opacity-100 md:block"
+          className="hidden font-display text-2xl opacity-0 transition-all duration-500 ease-out motion-safe:group-hover:translate-x-1 group-hover:opacity-100 md:block"
         >
           ↗
         </span>
@@ -50,6 +51,7 @@ function WorkRow({ work, i, onHover }) {
 }
 
 export default function Works() {
+  const reduced = useReducedMotion()
   const [feature, ...other] = content.works
   const [active, setActive] = useState(null)
   const fine = useRef(false)
@@ -63,7 +65,7 @@ export default function Works() {
   }, [])
 
   const onMove = (e) => {
-    if (!fine.current) return
+    if (reduced || !fine.current) return
     x.set(e.clientX)
     y.set(e.clientY)
   }
@@ -85,7 +87,7 @@ export default function Works() {
             <ProjectLinks />
           </div>
           <a href={feature.study} aria-label="See the Melbourne on Foot case study" className="group block rounded-xl">
-            <img src={feature.img} className="project-screenshot w-full transition-transform duration-500 group-hover:-translate-y-1" alt="Dashboard showing Melbourne pedestrian counts, forecasts and five busiest locations" />
+            <img src={feature.img} width="1360" height="852" className="project-screenshot w-full transition-transform duration-500 motion-safe:group-hover:-translate-y-1" alt="Dashboard showing Melbourne pedestrian counts, forecasts and five busiest locations" />
           </a>
         </article>
       </Reveal>
@@ -100,29 +102,31 @@ export default function Works() {
       </div>
 
       {/* cursor-following preview, desktop only */}
-      <AnimatePresence>
-        {active?.img && (
-          <motion.div
-            key={active.title}
-            initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
-            animate={{ opacity: 1, scale: 1, rotate: -2 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="light-sheet pointer-events-none fixed left-0 top-0 z-40 hidden w-72 rounded-lg p-2.5 shadow-[0_30px_70px_rgba(0,0,0,0.32)] lg:block"
-            style={{ x: sx, y: sy, translateX: '-50%', translateY: '-60%' }}
-          >
-            {/* photo print on a thin paper mat, not a UI box */}
-            <div className="aspect-[4/3] overflow-hidden rounded-sm">
-              <img src={active.img} alt="" className="block h-full w-full object-cover" />
-            </div>
-            {/* archival caption */}
-            <div className="flex items-baseline justify-between pt-2 font-mono text-[0.58rem] tracking-[0.18em] uppercase text-muted">
-              <span>{active.kind}</span>
-              <span>{active.year}</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {!reduced && (
+        <AnimatePresence>
+          {active?.img && (
+            <motion.div
+              key={active.title}
+              initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
+              animate={{ opacity: 1, scale: 1, rotate: -2 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="light-sheet pointer-events-none fixed left-0 top-0 z-40 hidden w-72 rounded-lg p-2.5 shadow-[0_30px_70px_rgba(0,0,0,0.32)] lg:block"
+              style={{ x: sx, y: sy, translateX: '-50%', translateY: '-60%' }}
+            >
+              {/* photo print on a thin paper mat, not a UI box */}
+              <div className="aspect-[4/3] overflow-hidden rounded-sm">
+                <img src={active.img} alt="" className="block h-full w-full object-cover" />
+              </div>
+              {/* archival caption */}
+              <div className="flex items-baseline justify-between pt-2 font-mono text-[0.58rem] tracking-[0.18em] uppercase text-muted">
+                <span>{active.kind}</span>
+                <span>{active.year}</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
 
       <Reveal delay={0.1}>
         <p className="mt-10 text-[0.9rem] text-muted">
