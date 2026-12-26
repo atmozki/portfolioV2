@@ -41,7 +41,7 @@ export default function Tram() {
       <path d="M170 77q41-8 91-1v16l-91 1z" fill="currentColor" />
       <g stroke="none" fill="var(--color-paper)" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
         <text x="205" y="87" fontSize="9" letterSpacing=".5">CITY CIRCLE</text>
-        <text x="250" y="88" fontSize="14">35</text>
+        <text x="250" y="88" fontSize="14">70</text>
       </g>
       <path d="M238 75v16" stroke="var(--color-paper)" />
       <path d="M172 98l16-1v39l-16-2zm21-1h43v39h-43zm48 0 18 1-1 36-17 1zM172 114h16m5-1h43m5 0h18" />
