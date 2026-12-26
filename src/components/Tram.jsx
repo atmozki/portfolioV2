@@ -40,7 +40,7 @@ export default function Tram() {
       <path d="M166 84q0-12 9-13 39-6 83 0 7 1 7 13l-3 111q-40 10-94 1z" fill="var(--color-paper)" />
       <path d="M170 77q41-8 91-1v16l-91 1z" fill="currentColor" />
       <g stroke="none" fill="var(--color-paper)" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
-        <text x="205" y="87" fontSize="9" letterSpacing=".5">CITY CIRCLE</text>
+        <text x="205" y="87" fontSize="9" letterSpacing=".5">WATTLE PARK</text>
         <text x="250" y="88" fontSize="14">70</text>
       </g>
       <path d="M238 75v16" stroke="var(--color-paper)" />
